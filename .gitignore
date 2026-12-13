@@ -1,0 +1,13 @@
+/xlsx_test/
+/.oil-ui/
+/docs/HANDOFF.md
+/pic/
+*.xlsx
+*.xls
+/New_Jigger/
+*.csv
+*.zip
+.env
+.env.*
+*.log
+node_modules/

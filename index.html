@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>极易隔 · 账单筛选</title>
+  <link rel="icon" href="./assets/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=55">
+  <link rel="stylesheet" href="./detail-level.css?v=55">
+  <link rel="stylesheet" href="./rules-panel.css?v=56">
+  <link rel="stylesheet" href="./overview.css?v=55">
+  <script defer src="./app.bundle.js?v=54"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <main id="main-content">
+    <div id="view-home">
+      <!-- 首屏：无顶栏、无 logo，直接进入北欧冬暮雪山画面 -->
+      <section class="page-band page-hero" aria-labelledby="hero-title">
+        <img class="band-bg hero-bg" src="./assets/hero.webp" width="1920" height="1080" alt="">
+        <div class="band-veil hero-veil" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-title" tabindex="-1">
+            <span class="sr-only">极易隔，把要核对的账单筛出来</span>
+            <span class="sizer" aria-hidden="true">极易隔，<br class="mobile-break">把要核对的账单<br class="desk-break">筛出来</span>
+            <span class="typed" aria-hidden="true"><span class="tw" id="tw-1">极易隔，<br class="mobile-break">把要核对的账单<br class="desk-break">筛出来</span><span class="cursor gone" id="cursor"></span></span>
+          </h1>
+
+          <p class="hero-sub" id="hero-sub">
+            <span class="sr-only">老实对账单，很枯燥吧</span>
+            <span class="sizer" aria-hidden="true">老实对账单，很枯燥吧</span>
+            <span class="typed" aria-hidden="true"><span class="tw" id="tw-2">老实对账单，很枯燥吧</span></span>
+          </p>
+
+          <div class="hero-actions">
+            <button class="hero-link hero-link-ice" type="button" data-scroll-to="sec-when">
+              <span class="hero-link-base">为什么要对账</span>
+              <span class="hero-link-sheen" aria-hidden="true">为什么要对账</span>
+              <span class="link-line link-line-ice" aria-hidden="true"><span class="link-line-sheen"></span></span>
+            </button>
+            <span class="hero-sep" aria-hidden="true">|</span>
+            <button class="hero-link hero-link-aurora" type="button" data-scroll-to="sec-import" data-open-picker="true">
+              <span class="hero-link-base">现在开始对账</span>
+              <span class="hero-link-fx" aria-hidden="true">现在开始对账</span>
+              <span class="link-line link-line-aurora" aria-hidden="true"></span>
+            </button>
+            <span class="hero-sep" id="hero-resume-sep" aria-hidden="true" hidden>|</span>
+            <button class="hero-link hero-link-bulb" type="button" id="hero-resume-btn" hidden>
+              <span class="hero-link-base">前往静阁对账</span>
+              <span class="hero-link-fx" aria-hidden="true">前往静阁对账</span>
+              <span class="link-line link-line-bulb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 01：什么时候值得导出 -->
+      <section class="page-band band-01" id="sec-when" tabindex="-1" aria-labelledby="title-when">
+        <img class="band-bg" src="./assets/bg-01.webp" width="1920" height="1080" loading="lazy" alt="">
+        <div class="band-veil" aria-hidden="true"></div>
+
+        <div class="section-inner">
+          <header class="section-head">
+            <h2 class="section-title" id="title-when" data-type-title="你是否遇到过以下情况">
+              <span class="sr-only">你是否遇到过以下情况</span>
+              <span class="sizer" aria-hidden="true">你是否遇到过以下情况</span>
+              <span class="typed" aria-hidden="true"><span class="tw">你是否遇到过以下情况</span><span class="cursor gone"></span></span>
+            </h2>
+          </header>
+
+          <div class="card-deck-stage" id="card-deck-stage">
+            <div class="card-deck" id="card-deck" role="list" aria-label="五种值得核对账单的观察线索">
+              <div class="card-slot" role="listitem" data-card-index="0">
+                <button class="card" type="button" aria-label="线索一：手机被偷偷拿取，或位置与朝向被挪动">
+                  <span class="card-inner">
+                    <span class="card-face card-back" aria-hidden="true">
+                      <span class="card-sieve"></span>
+                      <span class="card-frame"></span>
+                      <span class="card-num">Ⅰ</span>
+                    </span>
+                    <span class="card-face card-front">
+                      <span class="card-corner-num" aria-hidden="true">Ⅰ</span>
+                      <img class="card-img" src="./assets/cards/01.webp" width="720" height="1224" alt="">
+                      <span class="card-copy">
+                        <span class="card-text">手机被偷偷拿取，或位置与朝向被挪动</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="card-slot" role="listitem" data-card-index="1">
+                <button class="card" type="button" aria-label="线索二：余额莫名变少">
+                  <span class="card-inner">
+                    <span class="card-face card-back" aria-hidden="true">
+                      <span class="card-sieve"></span>
+                      <span class="card-frame"></span>
+                      <span class="card-num">Ⅱ</span>
+                    </span>
+                    <span class="card-face card-front">
+                      <span class="card-corner-num" aria-hidden="true">Ⅱ</span>
+                      <img class="card-img" src="./assets/cards/02.webp?v=2" width="720" height="1224" alt="">
+                      <span class="card-copy">
+                        <span class="card-text">余额莫名变少</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="card-slot" role="listitem" data-card-index="2">
+                <button class="card" type="button" aria-label="线索三：孩子时不时出现在身旁，被发现后迅速逃开">
+                  <span class="card-inner">
+                    <span class="card-face card-back" aria-hidden="true">
+                      <span class="card-sieve"></span>
+                      <span class="card-frame"></span>
+                      <span class="card-num">Ⅲ</span>
+                    </span>
+                    <span class="card-face card-front">
+                      <span class="card-corner-num" aria-hidden="true">Ⅲ</span>
+                      <img class="card-img" src="./assets/cards/03.webp?v=2" width="720" height="1224" alt="">
+                      <span class="card-copy">
+                        <span class="card-text">孩子时不时出现在身旁，被发现后迅速逃开</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="card-slot" role="listitem" data-card-index="3">
+                <button class="card" type="button" aria-label="线索四：作息突然改变">
+                  <span class="card-inner">
+                    <span class="card-face card-back" aria-hidden="true">
+                      <span class="card-sieve"></span>
+                      <span class="card-frame"></span>
+                      <span class="card-num">Ⅳ</span>
+                    </span>
+                    <span class="card-face card-front">
+                      <span class="card-corner-num" aria-hidden="true">Ⅳ</span>
+                      <img class="card-img" src="./assets/cards/04.webp?v=2" width="720" height="1224" alt="">
+                      <span class="card-copy">
+                        <span class="card-text">作息突然改变</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="card-slot" role="listitem" data-card-index="4">
+                <button class="card" type="button" aria-label="线索五：孩子作息改变，有时偷偷进你的房间">
+                  <span class="card-inner">
+                    <span class="card-face card-back" aria-hidden="true">
+                      <span class="card-sieve"></span>
+                      <span class="card-frame"></span>
+                      <span class="card-num">Ⅴ</span>
+                    </span>
+                    <span class="card-face card-front">
+                      <span class="card-corner-num" aria-hidden="true">Ⅴ</span>
+                      <img class="card-img" src="./assets/cards/05.webp" width="720" height="1224" alt="">
+                      <span class="card-copy">
+                        <span class="card-text">孩子作息改变，有时偷偷进你的房间</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <button class="deck-hand-card" id="deck-hand-card" type="button" aria-label="切换下一张线索卡片">
+              <span class="hand-card-clip" aria-hidden="true">
+                <span class="hand-arm-lift">
+                  <img class="hand-card-img" src="./assets/cards/hand.webp?v=2" width="720" height="1224" alt="">
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <p class="section-title" id="deck-message">
+            <span class="sr-only" role="status"></span>
+            <span class="sizer" aria-hidden="true">如果有这些情况，说明孩子可能在用你手机进行充值</span>
+            <span class="typed" aria-hidden="true"><span class="tw"></span><span class="cursor gone"></span></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 模块 02：如何导出对账文件 -->
+      <section class="page-band band-02" id="sec-export" tabindex="-1" aria-labelledby="title-export">
+        <div class="band-backdrop" aria-hidden="true">
+          <img class="band-bg" src="./assets/bg-02.webp" width="1920" height="1080" loading="lazy" alt="">
+          <div class="band-veil"></div>
+        </div>
+
+        <div class="section-inner">
+          <header class="section-head">
+            <h2 class="section-title" id="title-export" data-type-title="如何获取原始账单">
+              <span class="sr-only">如何获取原始账单</span>
+              <span class="sizer" aria-hidden="true">如何获取原始账单</span>
+              <span class="typed" aria-hidden="true"><span class="tw">如何获取原始账单</span><span class="cursor gone"></span></span>
+            </h2>
+          </header>
+
+          <!-- 支付手风琴：微信支付与支付宝共用中间「支付」二字，最外侧细条切换 -->
+          <div class="pay" id="pay" data-active="wechat" role="group" aria-label="选择导出对账文件的支付平台">
+            <span class="pay-wash pay-green" aria-hidden="true"></span>
+            <span class="pay-wash pay-blue" aria-hidden="true"></span>
+
+            <div class="pay-cluster pay-cluster-wechat" aria-hidden="true">
+              <span class="pay-left"><span>微信</span></span>
+              <span class="pay-center">支付</span>
+              <span class="pay-right"><img class="pay-logo pay-logo-wechat" src="./assets/icons/wechatpay.svg" width="48" height="48" alt=""></span>
+            </div>
+
+            <div class="pay-cluster pay-cluster-alipay" aria-hidden="true">
+              <span class="pay-left"><img class="pay-logo pay-logo-alipay" src="./assets/icons/alipay.svg" width="48" height="48" alt=""></span>
+              <span class="pay-center">支付</span>
+              <span class="pay-right"><span>宝</span></span>
+            </div>
+
+            <button class="pay-side-btn pay-btn-wechat" type="button" data-pay="wechat" aria-expanded="true" aria-controls="guide" aria-label="查看微信支付导出步骤"></button>
+            <button class="pay-side-btn pay-btn-alipay" type="button" data-pay="alipay" aria-expanded="false" aria-controls="guide" aria-label="查看支付宝导出步骤"></button>
+          </div>
+        </div>
+
+        <!-- 步骤区单独放宽至 1560px，文字整行居中放大，悬停绘双线并亮出 9:20 脱敏截图 -->
+        <div class="guide" data-platform="wechat" id="guide">
+          <p class="guide-hint">点击任意步骤可查看全屏截图</p>
+          <div class="guide-list" id="guide-list"></div>
+          <div class="guide-frames" id="guide-frames" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 模块 03：导入对账文件 -->
+      <section class="page-band band-03" id="sec-import" tabindex="-1" aria-labelledby="title-import">
+        <img class="band-bg" src="./assets/bg-03.webp" width="1920" height="1080" loading="lazy" alt="">
+        <div class="band-veil" aria-hidden="true"></div>
+
+        <div class="section-inner">
+          <header class="section-head">
+            <h2 class="section-title" id="title-import" data-type-title="从账单中筛选证据">
+              <span class="sr-only">从账单中筛选证据</span>
+              <span class="sizer" aria-hidden="true">从账单中筛选证据</span>
+              <span class="typed" aria-hidden="true"><span class="tw">从账单中筛选证据</span><span class="cursor gone"></span></span>
+            </h2>
+          </header>
+
+          <div class="import-stage">
+            <div class="drop-zone" id="drop-zone">
+              <div class="import-entry">
+                <label class="import-square-hit" id="import-square-hit" for="file-input" aria-label="选择或替换个人对账文件">
+                  <span class="import-square" aria-hidden="true">
+                    <svg class="import-ring" id="import-ring" viewBox="-20 -20 200 200">
+                      <path id="ir-tl" d="M 80 6 H 28 A 22 22 0 0 0 6 28 V 80"/>
+                      <path id="ir-tr" d="M 154 80 V 28 A 22 22 0 0 0 132 6 H 80"/>
+                      <path id="ir-br" d="M 80 154 H 132 A 22 22 0 0 0 154 132 V 80"/>
+                      <path id="ir-bl" d="M 6 80 V 132 A 22 22 0 0 0 28 154 H 80"/>
+                    </svg>
+                    <svg class="import-morph-icon" id="import-morph-icon" viewBox="0 0 48 48">
+                      <g id="im-rot">
+                        <path id="im-tl" d="M 8 24 L 24 24 L 24 8"/>
+                        <path id="im-tr" d="M 24 8 L 24 24 L 40 24"/>
+                        <path id="im-br" d="M 40 24 L 24 24 L 24 40"/>
+                        <path id="im-bl" d="M 24 40 L 24 24 L 8 24"/>
+                        <line id="im-et" x1="24" y1="8" x2="24" y2="8" opacity="0"/>
+                        <line id="im-er" x1="40" y1="24" x2="40" y2="24" opacity="0"/>
+                        <line id="im-eb" x1="24" y1="40" x2="24" y2="40" opacity="0"/>
+                        <line id="im-el" x1="8" y1="24" x2="8" y2="24" opacity="0"/>
+                        <g id="im-grid">
+                          <line id="im-gh1" x1="24" y1="24" x2="24" y2="24" opacity="0"/>
+                          <line id="im-gh2" x1="24" y1="24" x2="24" y2="24" opacity="0"/>
+                          <line id="im-gv1" x1="24" y1="24" x2="24" y2="24" opacity="0"/>
+                          <line id="im-gv2" x1="24" y1="24" x2="24" y2="24" opacity="0"/>
+                        </g>
+                      </g>
+                    </svg>
+                    <svg class="import-file-icon" id="import-file-icon" viewBox="0 0 64 64" data-ext="xlsx">
+                      <path class="ifi-doc" d="M 18 8 H 39 L 50 19 V 54 A 3 3 0 0 1 47 57 H 18 A 3 3 0 0 1 15 54 V 11 A 3 3 0 0 1 18 8 Z"/>
+                      <path class="ifi-fold" d="M 39 8 V 17 A 2 2 0 0 0 41 19 H 50"/>
+                      <g class="ifi-xlsx-mark" id="ifi-xlsx-mark">
+                        <rect x="21" y="24" width="22" height="14" rx="1.5"/>
+                        <line x1="21" y1="31" x2="43" y2="31"/>
+                        <line x1="29" y1="24" x2="29" y2="38"/>
+                      </g>
+                      <g class="ifi-csv-mark" id="ifi-csv-mark">
+                        <line x1="21" y1="26" x2="29" y2="26"/>
+                        <line x1="33" y1="26" x2="43" y2="26"/>
+                        <line x1="21" y1="31.5" x2="35" y2="31.5"/>
+                        <line x1="39" y1="31.5" x2="43" y2="31.5"/>
+                        <line x1="21" y1="37" x2="27" y2="37"/>
+                        <line x1="31" y1="37" x2="43" y2="37"/>
+                      </g>
+                      <text class="ifi-label" id="ifi-label" x="32.5" y="51" text-anchor="middle">XLSX</text>
+                    </svg>
+                  </span>
+                </label>
+                <div class="import-copy" id="import-copy">
+                  <span class="import-title" id="import-title">拖入个人对账文件，或点击选择</span>
+                  <span class="import-formats" id="import-formats">微信：XLSX 或 CSV；支付宝：CSV。账单留在本机，不会上传。</span>
+                  <div class="import-filled-actions" id="import-filled-actions" hidden>
+                    <button class="hero-link hero-link-bulb import-action-link" type="button" id="open-workbench">
+                      <span class="hero-link-base">前往静阁对账</span>
+                      <span class="hero-link-fx" aria-hidden="true">前往静阁对账</span>
+                      <span class="link-line link-line-bulb" aria-hidden="true"></span>
+                    </button>
+                    <span class="hero-sep import-action-sep" aria-hidden="true">|</span>
+                    <label class="hero-link hero-link-mint import-action-link" for="file-input" id="import-rechoose" tabindex="0">
+                      <span class="hero-link-base">导入其他文件</span>
+                      <span class="hero-link-sheen" aria-hidden="true">导入其他文件</span>
+                      <span class="link-line link-line-mint" aria-hidden="true"><span class="link-line-sheen"></span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <input class="sr-only" id="file-input" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+            </div>
+
+            <p class="import-status" id="status" role="status" aria-live="polite"></p>
+          </div>
+
+          <footer class="site-footer">
+            <p>极易隔 Jigger · 纯本机浏览器解析，不依赖外部服务 · 表格解析使用 SheetJS（许可见 <a class="text-link" href="./vendor/LICENSE">vendor/LICENSE</a>）</p>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- 静阁：同文档 #/Jinge 路由，三页独立点击切换（第 1 页木屋客厅总览 + 第 2/3 页手工棉纸账本） -->
+    <section class="workbench" id="view-workbench" data-page="home" hidden aria-label="静阁对账空间">
+      <div class="wb-backdrop wb-backdrop-cabin" aria-hidden="true">
+        <img class="wb-wood-bg" src="./assets/wb-wood.webp" width="2048" height="1152" alt="">
+        <div class="wb-wood-veil"></div>
+      </div>
+      <div class="wb-backdrop wb-backdrop-paper" aria-hidden="true">
+        <img class="wb-paper-bg" src="./assets/wb-paper.webp" width="2048" height="1152" alt="">
+        <div class="wb-paper-veil"></div>
+      </div>
+
+      <!-- 顶部导航层：左上「静阁」三段变形返回图标 + 中间偏右天花板小字导航与导出菜单 -->
+      <header class="jinge-bar" id="wb-nav">
+        <button class="jinge-home" type="button" id="wb-home" aria-label="静阁，返回首页">
+          <svg class="jinge-icon" id="jinge-icon" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+            <path id="ji-tl" d="M8 17 C10.39 17 12.67 16.05 14.36 14.36 C16.05 12.67 17 10.39 17 8"/>
+            <path id="ji-tr" d="M31 8 C31 10.39 31.95 12.67 33.64 14.36 C35.33 16.05 37.61 17 40 17"/>
+            <path id="ji-br" d="M40 31 C37.61 31 35.33 31.95 33.64 33.64 C31.95 35.33 31 37.61 31 40"/>
+            <path id="ji-bl" d="M17 40 C17 37.61 16.05 35.33 14.36 33.64 C12.67 31.95 10.39 31 8 31"/>
+            <line id="ji-et" x1="17" y1="8" x2="31" y2="8"/>
+            <line id="ji-er" x1="40" y1="17" x2="40" y2="31"/>
+            <line id="ji-eb" x1="31" y1="40" x2="17" y2="40"/>
+            <line id="ji-el" x1="8" y1="31" x2="8" y2="17"/>
+            <line id="ji-shaft" x1="24" y1="24" x2="40" y2="24" opacity="0"/>
+            <g id="ji-grid" transform="rotate(45 24 24)">
+              <line id="ji-gh1" x1="12.5" y1="18.8" x2="35.5" y2="18.8"/>
+              <line id="ji-gh2" x1="12.5" y1="29.2" x2="35.5" y2="29.2"/>
+              <line id="ji-gv1" x1="18.8" y1="12.5" x2="18.8" y2="35.5"/>
+              <line id="ji-gv2" x1="29.2" y1="12.5" x2="29.2" y2="35.5"/>
+            </g>
+          </svg>
+          <span class="jinge-wordmark">静阁</span>
+        </button>
+
+        <div class="jinge-center" id="jinge-center">
+          <div class="jinge-sec-nav" id="jinge-sec-nav" role="region" aria-label="相关支出明细模块导航" aria-hidden="true">
+            <div class="sec-nav-viewport">
+              <div class="sec-nav-track" id="jinge-sec-track"></div>
+            </div>
+          </div>
+
+          <div class="jinge-cov-search" id="jinge-cov-search" aria-hidden="true">
+            <svg class="cov-search-frame" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <path class="cov-frame-path cov-frame-tl" d="M 3.64 3.64 A 9 9 0 0 1 10 1 H 350 A 9 9 0 0 1 359 10 V 26 A 9 9 0 0 1 356.36 32.36" pathLength="100"/>
+              <path class="cov-frame-path cov-frame-br" d="M 356.36 32.36 A 9 9 0 0 1 350 35 H 10 A 9 9 0 0 1 1 26 V 10 A 9 9 0 0 1 3.64 3.64" pathLength="100"/>
+            </svg>
+            <label class="sr-only" for="coverage-search">搜索厂商分组、主体词或配对词</label>
+            <input id="coverage-search" type="text" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button class="cov-search-icon-btn" id="cov-search-btn" type="button" aria-label="聚焦搜索框" tabindex="-1">
+              <svg class="cov-icon-lens" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.2"/>
+                <line x1="12.4" y1="12.4" x2="16.8" y2="16.8"/>
+              </svg>
+              <svg class="cov-icon-clear" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                <line x1="5.5" y1="5.5" x2="14.5" y2="14.5"/>
+                <line x1="14.5" y1="5.5" x2="5.5" y2="14.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="jinge-nav" aria-label="静阁分区导航">
+          <div class="jinge-tabs" role="tablist" aria-label="静阁页面">
+            <button class="jinge-nav-link" type="button" id="wb-tab-home" role="tab" data-wb-tab="home" aria-selected="true" aria-controls="wb-panel-home">概览</button>
+            <button class="jinge-nav-link" type="button" id="wb-tab-results" role="tab" data-wb-tab="results" aria-selected="false" aria-controls="wb-panel-results">相关支出明细</button>
+            <button class="jinge-nav-link" type="button" id="wb-tab-coverage" role="tab" data-wb-tab="coverage" aria-selected="false" aria-controls="wb-panel-coverage">规则覆盖</button>
+            <span class="jinge-tab-ink" id="jinge-tab-ink" aria-hidden="true"></span>
+          </div>
+
+          <div class="jinge-export" id="jinge-export" hidden>
+            <div class="jinge-export-wrap">
+              <button class="jinge-nav-link jinge-export-trigger" type="button" id="jinge-export-btn" aria-expanded="false" aria-controls="jinge-export-menu">导出完整证据清单</button>
+              <div class="jinge-export-menu" id="jinge-export-menu" role="menu" aria-label="导出完整证据清单选项" aria-hidden="true">
+                <span class="jinge-export-line jinge-export-line-top" aria-hidden="true"></span>
+                <div class="jinge-export-body">
+                  <div class="jinge-export-inner">
+                    <button class="jinge-export-item" type="button" id="jinge-dl-excel" role="menuitem" tabindex="-1">下载 Excel</button>
+                    <button class="jinge-export-item" type="button" id="jinge-dl-csv" role="menuitem" tabindex="-1">下载 CSV</button>
+                  </div>
+                </div>
+                <span class="jinge-export-line jinge-export-line-bottom" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <!-- 第 1 页：亮堂木屋客厅大字概览 -->
+      <div class="wb-panel wb-panel-home" id="wb-panel-home" role="tabpanel" aria-labelledby="wb-tab-home">
+        <div class="jinge-hero">
+          <h1 class="jinge-headline" id="jinge-headline" tabindex="-1">还没有分析结果</h1>
+          <p class="jh-breakdown" id="jh-breakdown" hidden></p>
+          <p class="jinge-sub" id="jinge-sub-filled" hidden>
+            <button class="jinge-text-link" type="button" id="jinge-go-unclear">
+              <span class="hero-link-base" id="jinge-go-unclear-base">用途待确认</span>
+              <span class="hero-link-fx" id="jinge-go-unclear-fx" aria-hidden="true">用途待确认</span>
+              <span class="link-line link-line-bulb" aria-hidden="true"></span>
+            </button>
+            <span class="jinge-sep" id="jinge-unclear-sep" aria-hidden="true">|</span>
+            <button class="jinge-text-link" type="button" id="jinge-go-import">
+              <span class="hero-link-base">重新导入对账文件</span>
+              <span class="hero-link-fx" aria-hidden="true">重新导入对账文件</span>
+              <span class="link-line link-line-bulb" aria-hidden="true"></span>
+            </button>
+          </p>
+          <p class="jinge-sub" id="jinge-sub-empty">
+            <button class="jinge-text-link" type="button" id="jinge-go-import-empty">
+              <span class="hero-link-base">前往导入对账文件</span>
+              <span class="hero-link-fx" aria-hidden="true">前往导入对账文件</span>
+              <span class="link-line link-line-bulb" aria-hidden="true"></span>
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <!-- 第 2 页：相关支出明细（手工暖米棉纸账本页） -->
+      <div class="wb-panel wb-panel-paper" id="wb-panel-results" role="tabpanel" aria-labelledby="wb-tab-results" hidden>
+        <div class="wb-paper-shell">
+          <div class="wb-empty" id="wb-empty" tabindex="-1" hidden>
+            <span class="wb-empty-kicker">静阁 · 相关支出明细</span>
+            <h2>还没有分析结果</h2>
+            <p>回到首页导入微信或支付宝个人账单，<br class="desk-break">即可查看明细账本与核对指引。</p>
+            <button class="btn btn-paper-primary" type="button" data-go-import>前往导入对账文件</button>
+          </div>
+
+          <div id="results"></div>
+        </div>
+      </div>
+
+      <!-- 第 3 页：规则覆盖（手工暖米棉纸账本页，直接从首条厂商开始） -->
+      <div class="wb-panel wb-panel-paper" id="wb-panel-coverage" role="tabpanel" aria-labelledby="wb-tab-coverage" hidden>
+        <div class="wb-paper-shell">
+          <h2 class="sr-only" id="title-coverage">规则覆盖</h2>
+          <div class="coverage-list" id="coverage-list"></div>
+          <p class="wb-cov-empty" id="coverage-empty" hidden>没有找到匹配的规则名称，换个关键词试试。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全屏步骤截图查看器 -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="步骤截图全屏查看">
+    <button class="lightbox-close" type="button" aria-label="关闭截图查看">×</button>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+    <div class="lightbox-meta">
+      <span class="meta-mask" id="lightbox-title"></span>
+    </div>
+  </div>
+</body>
+</html>

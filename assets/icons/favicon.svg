@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Jig</title>
+  <path fill="#042A76" d="M0 0H16V16H0Z"/>
+  <g fill="#FFF">
+    <path d="M1 2H5V13H4V14H2V13H1V10H2V12H3V4H1Z"/>
+    <path d="M7 2H9V4H7Z M6 5H9V12H10V14H6V12H7V7H6Z"/>
+    <path d="M12 2H15V13H14V14H11V12H13V10H12V9H11V3H12Z"/>
+  </g>
+  <path fill="#F5B04A" d="M12 4H14V8H12Z"/>
+</svg>

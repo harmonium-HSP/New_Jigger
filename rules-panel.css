@@ -1,0 +1,229 @@
+#wb-panel-coverage {
+  --rules-red: var(--paper-crimson, #A62C22);
+  --rules-ink: #FFFDF8;
+  --reveal-height: 100vh;
+  --reveal-height: 100dvh;
+  isolation: isolate;
+}
+
+#wb-panel-coverage .wb-paper-shell {
+  position: relative;
+  z-index: 1;
+  min-height: var(--reveal-height);
+  isolation: isolate;
+}
+
+#wb-panel-coverage .wb-paper-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(92% 86% at 50% 40%, rgb(255 251 243 / 18%), rgb(212 186 150 / 14%)),
+    var(--paper-bg) url('./assets/wb-paper.webp') center bottom / 100% auto repeat-y;
+}
+
+/* Overlap the last screen of paper. The spacer gives the sticky article
+   exactly one viewport of travel before normal document scrolling resumes. */
+.rules-stage {
+  position: relative;
+  margin-top: calc(-1 * var(--reveal-height));
+  background: var(--rules-red);
+}
+
+.rules-stage::after {
+  content: '';
+  display: block;
+  height: var(--reveal-height);
+}
+
+#judgment-rules {
+  position: sticky;
+  box-sizing: border-box;
+  min-height: calc(2 * var(--reveal-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  top: 0;
+  background: var(--rules-red);
+  color: var(--rules-ink);
+  padding: max(130px, 23vh) 10% 8vh;
+  font: 500 clamp(22px, 1.9vw, 34px)/1.6 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', SimSun, serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#judgment-rules, #judgment-rules * { text-shadow: none; color: var(--rules-ink); }
+#judgment-rules > svg { position: absolute; }
+#judgment-rules > :is(section, footer) { margin: 0; }
+#judgment-rules > section + section {
+  border-top: 1px solid rgb(255 253 248 / 55%);
+  margin-top: clamp(76px, 12vh, 168px);
+  padding-top: clamp(76px, 12vh, 168px);
+}
+#judgment-rules h2 {
+  margin: 0 0 .55em;
+  width: fit-content;
+  font: inherit;
+  font-size: clamp(42px, 4.6vw, 88px);
+  font-weight: 900;
+  line-height: 1.26;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  scroll-margin-top: 20vh;
+}
+#judgment-rules .rules-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2em 12px;
+  width: fit-content;
+  max-width: 100%;
+}
+#judgment-rules h2[tabindex] { margin-bottom: 0; }
+#judgment-rules .rules-statistics { text-wrap: wrap; }
+#judgment-rules .rules-statistics span {
+  display: inline-block;
+  max-width: 100%;
+  font-size: .62em;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+#judgment-rules h2:focus-visible { outline: 2px solid currentColor; outline-offset: .1em; }
+#judgment-rules .rules-hint {
+  max-width: 100%;
+  font-size: .84em;
+}
+@media (hover: hover) and (min-width: 761px) {
+  #judgment-rules h2[aria-describedby]:hover { cursor: help; }
+  #judgment-rules .rules-hint {
+    opacity: 0;
+    transform: translateY(.55em);
+    transition: opacity 220ms ease, transform 280ms ease-out;
+  }
+  #judgment-rules h2:is(:hover, :focus) + .rules-hint { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep pending lines measurable but hidden until reveal() starts. */
+  #judgment-rules :is(h2, p, .rule-card):not(.shown) { opacity: 0; }
+}
+#judgment-rules p { margin: .7em 0 0; text-wrap: pretty; }
+#judgment-rules strong { display: inline-block; font-weight: 900; }
+#judgment-rules .rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 36px);
+  margin-top: 1.6em;
+}
+#judgment-rules .rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: .8em;
+  padding: 1.25em 1em 1em;
+  font-size: clamp(17px, 1.45vw, 27px);
+  line-height: 1.65;
+}
+#judgment-rules :is(.rule-card, .rule-card strong) {
+  border: 1px solid var(--rules-ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#judgment-rules .rule-card strong {
+  align-self: center;
+  margin-top: auto;
+  padding: .2em 1em;
+  text-align: center;
+  font-size: 1.06em;
+}
+#judgment-rules .rules-value {
+  font: 900 1.55em/1.35 Georgia, 'Times New Roman', 'Source Han Serif SC', SimSun, serif;
+  -webkit-text-stroke: .025em currentColor;
+  margin-bottom: .5em;
+}
+#judgment-rules .rules-value span { display: inline-block; max-width: 100%; }
+#judgment-rules .rules-tiers { display: flex; flex-wrap: wrap; font-size: 1.35em; }
+#judgment-rules footer {
+  margin-top: clamp(88px, 15vh, 200px);
+  padding-top: 1.5em;
+  border-top: 1px solid rgb(255 253 248 / 55%);
+  text-align: center;
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1.8;
+}
+#judgment-rules footer p { margin: 0; }
+.rules-totals span { display: inline-block; white-space: pre-wrap; max-width: 100%; }
+.rules-totals b { font-family: Georgia, 'Times New Roman', serif; }
+
+.rules-roller {
+  display: block;
+  height: 1.55em;
+  line-height: 1.55em;
+  overflow: hidden;
+}
+
+.rules-roller span {
+  display: block;
+  transition: transform 300ms cubic-bezier(.2,.75,.25,1);
+}
+
+.rules-half .rules-roller span { transform: translateY(-100%); }
+
+/* The paper follows the scroll position; only the incoming bar is timed. */
+#wb-nav.rules-lifting {
+  transform: translateY(var(--rules-lift));
+  transition: none;
+  box-shadow: none;
+}
+
+#wb-nav.rules-red {
+  color: #000;
+  background: #FFFDF8;
+  border-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+  animation: rules-nav-enter 320ms cubic-bezier(.2,.75,.25,1);
+}
+
+@keyframes rules-nav-enter {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+#wb-nav.rules-red :is(.jinge-nav-link, .jinge-home, .jinge-wordmark, .jinge-icon) {
+  color: #000;
+  text-shadow: none;
+  transition: none;
+}
+#wb-nav.rules-red .jinge-tab-ink { background: #000; transition-property: transform, width, opacity; }
+#wb-nav.rules-red .jinge-export::before { background: #000; }
+#wb-nav.rules-red #jinge-cov-search { visibility: hidden; pointer-events: none; }
+#wb-nav.rules-red :focus-visible { outline-color: #000; }
+#wb-nav.rules-red .rules-roller span,
+#wb-nav.rules-lifting :is(.rules-roller span, .jinge-nav-link, .jinge-home, .jinge-tab-ink) { transition: none; }
+
+@media (max-width: 960px) {
+  #judgment-rules {
+    padding: max(150px, 21vh) 6% 10vh;
+    font-size: clamp(17px, 3vw, 22px);
+  }
+  #judgment-rules h2 { font-size: clamp(28px, 7vw, 52px); }
+  #judgment-rules > section + section {
+    margin-top: clamp(58px, 10vh, 100px);
+    padding-top: clamp(58px, 10vh, 100px);
+  }
+  .rules-totals { font-size: .92em; }
+}
+@media (max-width: 760px) {
+  #judgment-rules .rules-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  #judgment-rules .rules-conditions h2 { font-size: clamp(21px, 6.4vw, 28px); }
+  #judgment-rules .rules-hint { font-size: clamp(12px, 3.3vw, 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rules-roller span, #wb-nav.rules-red, #judgment-rules .rules-hint { transition: none; animation: none; }
+}
